@@ -1,0 +1,12 @@
+{
+ "gender": "female",
+ "accent": "American",
+ "description": "Soft, conversational voice with a little grain. Speaks at an easy pace.",
+ "natural": "Ava",
+ "onset": {"temp": 0.85, "strength": 0.9},
+ "manner": "spero-f1",
+ "clear": "Juniper",
+ "loud": 0.10,
+ "breathes": true,
+ "order": -4
+}

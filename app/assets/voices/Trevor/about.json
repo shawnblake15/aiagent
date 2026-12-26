@@ -1,0 +1,12 @@
+{
+ "gender": "male",
+ "accent": "American",
+ "description": "Warm and resonant, with a friendly lift.",
+ "breathes": true,
+ "pace": 0.96,
+ "clear_gain": 0.83,
+ "order": 1,
+ "natural": "Trevor",
+ "manner": "spero-m1",
+ "loud": 0.1
+}

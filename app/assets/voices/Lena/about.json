@@ -1,0 +1,15 @@
+{
+ "gender": "female",
+ "accent": "American",
+ "description": "Soft and breathy, with a gentler delivery and short pauses.",
+ "natural": "Lena",
+ "intro_seed": 3223,
+ "onset": {
+  "temp": 0.81
+ },
+ "manner": "spero-f1",
+ "clear": "Zoey",
+ "loud": 0.167,
+ "breathes": true,
+ "order": -5
+}

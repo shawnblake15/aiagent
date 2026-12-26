@@ -1,0 +1,12 @@
+{
+ "gender": "male",
+ "accent": "British",
+ "description": "Light, calm and patient.",
+ "breathes": true,
+ "pace": 0.94,
+ "clear_gain": 0.74,
+ "order": 10,
+ "natural": "Spencer",
+ "manner": "spero-m1",
+ "loud": 0.115
+}

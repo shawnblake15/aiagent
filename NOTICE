@@ -1,0 +1,44 @@
+This product runs models and uses material made by others.
+
+RTX 3090 profile
+  Built with Fish Audio. Drama 3 zh/en P95 by CWTchen, derived from Fish Audio Drama 3.
+  Fish Audio Community License v1.0. The installer downloads LICENSE and NOTICE with the model.
+  https://huggingface.co/CWTchen/drama-3-zhen-p95-GGUF
+  audio.cpp v0.9.9 https://github.com/0xShug0/audio.cpp
+  Cohere Transcribe 2 Nano by Cohere Labs, community ONNX export by no1s-aip-hf (Apache 2.0).
+  https://huggingface.co/no1s-aip-hf/cohere-transcribe-2.0-nano-onnx
+
+Voice: VoxCPM2 (optional)
+  Copyright 2026 OpenBMB. Model and inference code under the Apache License 2.0.
+  https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd
+  https://github.com/OpenBMB/VoxCPM
+  app/voice/vox.py adapts the VoxCPM 2.0.3 inference procedure for independent batched calls,
+  CUDA graphs, and 24 kHz streaming. The package and Apache license are in the runtime's vox-libs folder.
+  app/assets/voxcpm2.safetensors holds encoded synthetic speaker examples, described in app/assets/voices/NOTICE.txt.
+
+Voice: Spero-1 TTS
+  Copyright 2026 PatientDesk AI (https://huggingface.co/cloud0day3/spero-1). Apache License 2.0.
+  Its base model is Qwen3-TTS-12Hz-1.7B-Base by Alibaba Qwen (Apache License 2.0).
+  The code that runs it here (app/voice/spero.py) was written for this product.
+  Ava and Eli were designed locally with Alibaba Qwen's Qwen3-TTS-12Hz-1.7B-VoiceDesign
+  (https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign). Only the generated voice references ship here.
+  Nora and Lena use synthetic reference material from Edge0 Audio8-TTS-Realistic-Air (Apache License 2.0).
+  Owen uses synthetic reference material from Kyutai Pocket TTS, English non-cloning model, Marius (CC BY 4.0).
+  See app/assets/voices/NOTICE.txt for sources, licenses and processing.
+
+Backup voice: Phonon 31M, English (Apache License 2.0)
+Speech recognition: NVIDIA Parakeet TDT 0.6B v3 (CC BY 4.0)
+Voice activity detection: Silero VAD (MIT)
+End of turn detection: Smart Turn v3 by Daily (BSD 2-Clause)
+Language models run locally using llama.cpp (MIT).
+  Gemma 4 E4B by Google (Apache License 2.0), file made by Unsloth.
+  Optional Qwen brains by the Qwen team, modified by Huihui via abliteration and
+  quantized to Q4_K_M GGUF by mradermacher (Apache License 2.0).
+  https://huggingface.co/huihui-ai/Huihui-Qwen3.5-2B-abliterated
+  https://huggingface.co/mradermacher/Huihui-Qwen3.5-2B-abliterated-GGUF/tree/7f5aee7d2dc4df18bd67eab85ea81e0bc2e98a2c
+  SHA-256 aa25eea787afe56a097268f7ed3460cb623e1901d2e89cd2b654cabb42f80636
+  https://huggingface.co/huihui-ai/Huihui-Qwen3-4B-Instruct-2507-abliterated
+  https://huggingface.co/mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-GGUF/tree/c9e90669eeb205d5af35c28a3e9983fc9293c2ec
+  SHA-256 b1324e2f1bd2e0610d591f54f93e38d90b187f69d1f215f4cace349eade678d7
+app/assets/hum.npz was trained on the AMI Meeting Corpus (CC BY 4.0, https://groups.inf.ed.ac.uk/ami/corpus/)
+Typeface: FiraGO (SIL Open Font License 1.1, see app/static/fonts/OFL.txt)

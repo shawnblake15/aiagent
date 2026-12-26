@@ -1,0 +1,12 @@
+/* Log in: one cord, and the way in (js/pages/login.js) */
+.login { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: 24px; overflow: hidden; }
+.login .cord { position: absolute; left: 0; top: 50%; width: 100%; height: 420px; margin-top: -250px; overflow: visible; }
+.login .cord path { fill: none; stroke: var(--shelf-edge); stroke-width: 9; stroke-linecap: round; }
+[data-theme="day"] .login .cord path { stroke: var(--groove); }
+.login form { position: relative; width: min(392px, 100%); display: grid; gap: 18px; padding: 32px 34px 28px; border-radius: 10px; background: var(--shelf); box-shadow: 0 0 0 1px var(--shelf-edge), 0 24px 60px var(--shadow); }
+.login h1 { font-size: 32px; }
+.login form p { color: var(--ink-2); }
+.login h1 + p { margin-top: 4px; }
+.login .input { min-height: 44px; }
+.login .key { min-height: 46px; font-size: 15.5px; margin-top: 2px; }
+.login .help { font-size: 13px; }

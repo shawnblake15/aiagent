@@ -1,0 +1,12 @@
+{
+ "gender": "male",
+ "accent": "British",
+ "description": "Quick off the mark, close and lively.",
+ "breathes": false,
+ "pace": 1,
+ "clear_gain": 0.94,
+ "order": 11,
+ "natural": "Teddy",
+ "manner": "spero-m1",
+ "loud": 0.115
+}

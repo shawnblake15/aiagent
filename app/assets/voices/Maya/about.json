@@ -1,0 +1,11 @@
+{
+ "gender": "female",
+ "accent": "American",
+ "description": "A light, expressive voice with a quick change of pace and a little breath in the pauses.",
+ "natural": "Maya",
+ "manner": "spero-f1",
+ "clear": "Juniper",
+ "loud": 0.10,
+ "breathes": true,
+ "order": -9
+}

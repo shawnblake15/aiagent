@@ -1,0 +1,10 @@
+{
+ "gender": "male",
+ "accent": "American",
+ "description": "Original Owen voice. Relaxed and friendly, gets to the point without rushing anyone.",
+ "natural": "spero-m1",
+ "clear": "Trevor",
+ "loud": 0.11,
+ "breathes": false,
+ "order": 21
+}

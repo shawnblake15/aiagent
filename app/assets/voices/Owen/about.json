@@ -1,0 +1,15 @@
+{
+ "gender": "male",
+ "accent": "American",
+ "description": "An easy, everyday speaking voice with a quick, light greeting.",
+ "natural": "Owen",
+ "intro_seed": 3225,
+ "onset": {
+  "temp": 0.82
+ },
+ "manner": "spero-m1",
+ "clear": "Trevor",
+ "loud": 0.103,
+ "breathes": true,
+ "order": -6
+}

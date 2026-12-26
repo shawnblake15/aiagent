@@ -1,0 +1,43 @@
+# Local secrets and phone provider settings
+.env
+.env.*
+!.env.example
+*.crt
+*.key
+*.pem
+*.pfx
+
+# Customer and practice data, recordings, local logs
+/data/
+/voice-test-data/
+/recordings/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.csv
+*.xlsx
+
+# Model weights, helper binaries, virtual environments and installer state
+/.runtime/
+/runtime/
+/models/
+/scratch/
+/.venv/
+/venv/
+*.gguf
+*.onnx
+*.onnx.data
+*.part
+*.exe
+*.dll
+*.zip
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

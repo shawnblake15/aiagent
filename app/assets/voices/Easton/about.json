@@ -1,0 +1,12 @@
+{
+ "gender": "male",
+ "accent": "American",
+ "description": "Young, punchy and energetic.",
+ "breathes": false,
+ "pace": 0.9,
+ "clear_gain": 0.8,
+ "order": 5,
+ "natural": "Easton",
+ "manner": "spero-m1",
+ "loud": 0.116
+}

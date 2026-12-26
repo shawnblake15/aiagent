@@ -1,0 +1,12 @@
+{
+ "gender": "male",
+ "accent": "British",
+ "description": "Young and forward, with a rising lilt.",
+ "breathes": false,
+ "pace": 0.92,
+ "clear_gain": 0.67,
+ "order": 12,
+ "natural": "Alfie",
+ "manner": "spero-m1",
+ "loud": 0.101
+}

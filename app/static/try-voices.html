@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Maya and Ben · Switchboard</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face{font-family:Fira;src:url(/static/fonts/firago-400.woff2)}
+  @font-face{font-family:Fira;font-weight:600;src:url(/static/fonts/firago-600.woff2)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:auto;width:min(90%,1220px);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#0a191b;color:#f6f4e9;font:clamp(18px,1.5vw,26px)/1.45 Fira,system-ui,sans-serif}
+  header,footer,.brand,.row,.status,.controls,button{display:flex;align-items:center}
+  header,footer{padding:clamp(18px,3.5vh,38px) 0;justify-content:space-between;gap:1em;flex-wrap:wrap}
+  header{border-bottom:1px solid #2e4143}
+  .brand{gap:.5em;font-weight:600;font-size:1.18em}
+  .brand svg{width:1.8em}
+  .status{gap:.5em;color:#c0cfcc}
+  .status:before{content:"";width:.65em;height:.65em;border-radius:50%;background:#f8c47d}
+  .status.ok:before{background:#85e5b2}
+  main{margin:auto;width:min(100%,1020px);text-align:center;padding:clamp(24px,5vh,80px) 0}
+  .engine{color:#9eb7b6;font-size:.92em;letter-spacing:.045em}
+  h1{font-size:clamp(40px,5vw,86px);line-height:1.1;letter-spacing:-.04em;margin:.24em 0}
+  p{margin:0;color:#c2d1cf}
+  .row,.controls{gap:clamp(18px,2vw,34px);justify-content:center}
+  .row{margin-top:clamp(26px,5vh,66px)}
+  button{border:0;background:#273c3e;color:inherit;border-radius:16px;justify-content:center;gap:.5em;font:inherit;font-weight:600;padding:.75em 1.2em;cursor:pointer}
+  button:disabled{cursor:default;opacity:.55}
+  button:enabled:hover{filter:brightness(1.09)}
+  button:enabled:active{transform:scale(.99)}
+  button:focus{outline:4px solid #fff;outline-offset:6px}
+  .maya{--tone:#f6b58f}
+  .ben{--tone:#8dcde3}
+  .voice,.side{flex:1;min-width:0;flex-direction:column;border-radius:24px;font-size:clamp(24px,2.3vw,42px);padding:clamp(24px,4vh,54px) 12px}
+  .voice{background:var(--tone);color:#112022}
+  .label{display:flex;align-items:center;gap:.4em}
+  .icon{width:1em;height:1em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .wave{height:clamp(52px,9vh,128px);width:min(84%,330px);display:flex;gap:1.6%;align-items:center;justify-content:center}
+  .wave i{background:currentColor;flex:1;min-height:4px;height:var(--amp);border-radius:20px}
+  .voice .wave{opacity:.78}
+  .side{display:flex;align-items:center;gap:.4em;line-height:1.2;border:2px solid #2e4143}
+  .side .wave{color:var(--tone,#a4e7c1)}
+  .side i{transform:scaleY(var(--level,.12));transition:transform .1s linear}
+  .side.speaking{background:#182f31;border-color:var(--tone,#a4e7c1)}
+  .side span{font-size:.67em;color:#bed2ce}
+  .controls{margin-top:clamp(24px,4vh,48px)}
+  .controls button{font-size:1.18em;min-width:8em}
+  .danger{background:#fc9e90;color:#341813}
+  #notice{margin:1.4em auto 0;max-width:40em;color:#ffcca3}
+  #notice:empty{display:none}
+  footer{border-top:1px solid #2e4143;font-size:.93em}
+  footer p{flex:1}
+  footer button{padding:.67em 1.15em;white-space:nowrap}
+  @media(max-width:670px){
+    .row#pick,footer{flex-direction:column;align-items:stretch}
+    .voice{flex-direction:row;justify-content:space-evenly}
+    .voice .wave{width:26%}
+    header{font-size:.87em;gap:.5em}
+    .controls button{font-size:1em;min-width:0;flex:1;padding:.86em .3em}
+    footer{text-align:center}
+    .side{padding:20px 6px}
+    .side .wave{height:60px}
+  }
+  @media(max-height:660px){header,footer{padding:13px 0}main{padding:20px 0}h1{font-size:40px}.row,.controls{margin-top:22px}.voice,.side{padding:16px 10px}}
+  @media(prefers-reduced-motion:reduce){.side i{transition:none}}
+</style>
+<script type="module" src="/static/js/try-voices.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 34 18" fill="none"><path d="M5 5C10 18 24 18 29 5" stroke="currentColor" stroke-width="3"/><circle cx="5" cy="4.5" r="4" fill="#8dcde3"/><circle cx="29" cy="4.5" r="4" fill="#f6b58f"/></svg>
+    Switchboard
+  </div>
+  <div class="status" id="status" role="status">Connecting…</div>
+</header>
+<main>
+  <div class="engine">Local voice test<span id="voiceEngine"></span><span id="brain"></span></div>
+  <h1 id="title">Choose a voice</h1>
+  <p id="hint">Allow microphone access when prompted. Headphones help prevent echo.</p>
+  <div id="pick" class="row">
+    <button class="voice maya" data-name="Maya" disabled>
+      <span class="wave" aria-hidden="true"></span>
+      <span class="label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path id="mic" d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></svg>Talk to Maya</span>
+    </button>
+    <button class="voice ben" data-name="Ben" disabled>
+      <span class="wave" aria-hidden="true"></span>
+      <span class="label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#mic"/></svg>Talk to Ben</span>
+    </button>
+  </div>
+  <section id="chat" hidden>
+    <div class="row">
+      <div id="other" class="side"><b></b><div class="wave" aria-hidden="true"></div><span></span></div>
+      <div id="self" class="side"><b>You</b><div class="wave" aria-hidden="true"></div><span></span></div>
+    </div>
+    <div class="controls">
+      <button id="mute" aria-pressed="false">Mute</button>
+      <button id="end" class="danger">End chat</button>
+    </div>
+  </section>
+  <div id="confirm" class="controls" hidden>
+    <button id="cancel">Keep running</button>
+    <button id="stopNow" class="danger">Yes, stop server</button>
+  </div>
+  <div id="notice" role="alert"></div>
+  <noscript>Allow JavaScript and reload this page to try the voices.</noscript>
+</main>
+<footer>
+  <p>Chat text is saved on this PC. Audio recording is off. <span id="attribution"></span></p>
+  <button id="stop" disabled>Stop server</button>
+</footer>
+</body>
+</html>

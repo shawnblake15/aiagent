@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310282a'/%3E%3Cpath d='M7 12c4 11 14 11 18 0' fill='none' stroke='%23f4eedc' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='11' r='4' fill='%2343a8dc'/%3E%3Ccircle cx='25' cy='11' r='4' fill='%23ee753e'/%3E%3C/svg%3E">
+<script>
+  // Before anything is drawn: the colours chosen last time, or the computer's.
+  (function () {
+    var theme = null, light = matchMedia("(prefers-color-scheme: light)");
+    try { theme = JSON.parse(localStorage.getItem("switchboard.theme")); } catch (e) {}
+    document.documentElement.dataset.theme = theme || (light.matches ? "day" : "night");
+  })();
+</script>
+<link rel="preload" href="/static/fonts/firago-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/firago-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/base.css">
+<script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Switchboard needs JavaScript. Allow it for this page and load it again.</noscript>
+</body>
+</html>

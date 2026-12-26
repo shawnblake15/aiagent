@@ -1,0 +1,10 @@
+{
+ "gender": "female",
+ "accent": "American",
+ "description": "Original Nora voice. Bright, warm and quick on the uptake. Sounds like someone who likes their job.",
+ "natural": "spero-f1",
+ "clear": "Zoey",
+ "loud": 0.095,
+ "breathes": true,
+ "order": 20
+}

@@ -1,0 +1,12 @@
+{
+ "gender": "male",
+ "accent": "American",
+ "description": "Warm and low, with a relaxed, informal delivery.",
+ "natural": "Eli",
+ "onset": {"temp": 0.9},
+ "manner": "spero-m1",
+ "clear": "Trevor",
+ "loud": 0.10,
+ "breathes": true,
+ "order": -3
+}
